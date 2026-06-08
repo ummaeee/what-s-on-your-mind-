@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write Your Story</title>
+
+  <!-- Noto Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap"
+  rel="stylesheet"
+>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="notebook" id="notebook">
+    <div class="red-line"></div>
+
+    <div class="page">
+      <div class="conversation" id="conversation"></div>
+    </div>
+
+    <form class="input-form" id="inputForm">
+      <textarea
+        id="userInput"
+        placeholder="write your story"
+        rows="1"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+      ></textarea>
+    </form>
+  </main>
+<button class="erase-button" id="eraseButton" aria-label="erase conversation">
+  <img src="./eraser.png" alt="" />
+</button>
+  <script src="script.js"></script>
+</body>
+</html>

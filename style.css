@@ -1,0 +1,292 @@
+@font-face {
+  font-family: "Fontre";
+  src: url("./fontre_v5.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #fafafa;
+  font-family: "Fontre", sans-serif;
+}
+
+.notebook {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+
+  --note-line-height: 50px;
+  --note-line-weight: 1px;
+
+  --font-size: 30px;
+  --text-line-height: 50px;
+
+  /*
+    노트 줄 위치 조정.
+    값이 커지면 줄이 아래로 내려가고,
+    값이 작아지면 줄이 위로 올라갑니다.
+  */
+  --line-offset-y: 31px;
+
+  /*
+    입력 위치: 아래에서 8번째 칸
+  */
+  --input-bottom-lines: 8;
+
+  --text-width: 700px;
+  --scroll-y: 0px;
+
+ background-color: #fffaf2;
+
+background-image: linear-gradient(
+  to bottom,
+  #344ce68c 0px,
+  #344ce68c var(--note-line-weight),
+  transparent var(--note-line-weight),
+  transparent var(--note-line-height)
+),
+  url("./paper.png");
+
+background-size:
+  100% var(--note-line-height),
+    100vw auto;
+
+background-repeat:
+  repeat,
+  repeat;
+
+background-position:
+  0 calc(var(--scroll-y) * -1),
+  0 calc(var(--scroll-y) * -1);
+
+  /*
+    배경 줄이 부드럽게 올라가게 하는 부분
+  */
+  --text-y-adjust: 12px;
+  transition: background-position-y 260ms ease-out;
+}
+
+.notebook::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("./paper-overlay.png");
+  background-size: 100vw auto;
+  background-repeat: repeat-y;
+
+  /*
+    기존 노트 줄이랑 같은 --scroll-y를 사용
+  */
+  background-position: 0 calc(var(--scroll-y) * -1);
+
+  /*
+    기존 배경이랑 같은 속도로 부드럽게 이동
+  */
+  transition: background-position 260ms ease-out;
+
+  pointer-events: none;
+  z-index: 20;
+}
+
+.notebook::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image: url("./title-overlay.png");
+  background-size: 70vw auto;
+  background-repeat: no-repeat;
+  background-position: 120px 50px;
+
+  transform: translateY(calc(var(--scroll-y) * -1));
+  transition: transform 260ms ease-out;
+
+  pointer-events: none;
+  z-index: 30;
+}
+
+.red-line {
+  position: absolute;
+  top: 0;
+  left: 430px;
+  width: 1.5px;
+  height: 100%;
+  background: rgba(255, 45, 45, 0.432);
+  z-index: 3;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/*
+  대화 전체를 transform으로 올립니다.
+  이제 bottom으로 밀지 않습니다.
+*/
+.conversation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform: translateY(0);
+  transition: transform 260ms ease-out;
+}
+
+/*
+  메시지는 전부 absolute로 노트 위에 찍힙니다.
+*/
+.message {
+  position: absolute;
+  width: var(--text-width);
+
+  font-family: "Fontre", sans-serif;
+  font-size: var(--font-size);
+  line-height: var(--text-line-height);
+  font-weight: 400;
+
+  color: #111;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+
+  letter-spacing: -0.04em;
+  transform: translateY(var(--text-y-adjust));
+}
+
+.message.user {
+  right: 380px;
+  text-align: right;
+}
+
+.message.ai {
+  left: 450px;
+  text-align: left;
+}
+
+/*
+  입력창은 항상 같은 위치에 고정.
+  textarea가 여러 줄이 되면 위로 커지고,
+  현재 입력 줄은 같은 위치에 남습니다.
+*/
+.input-form {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--note-line-height) * var(--input-bottom-lines));
+  width: 100%;
+  z-index: 5;
+  pointer-events: none;
+
+  transition: transform 260ms ease-out;
+}
+
+textarea {
+  display: block;
+  width: var(--text-width);
+
+  min-height: var(--text-line-height);
+  max-height: calc(var(--text-line-height) * 4);
+
+  margin-left: auto;
+  margin-right: 380px;
+
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+
+  background: transparent;
+  color: #111;
+
+  font-family: "Fontre", sans-serif;
+  font-size: var(--font-size);
+  line-height: var(--text-line-height);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-align: right;
+  transform: translateY(var(--text-y-adjust));
+
+  
+
+  pointer-events: auto;
+}
+
+textarea::placeholder {
+  color: rgba(120, 120, 120, 0.45);
+}
+
+textarea:disabled {
+  color: transparent;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+textarea::placeholder {
+  color: rgba(120, 120, 120, 0.45);
+}
+
+textarea.placeholder-fade::placeholder {
+  animation: placeholderFadeIn 1200ms ease forwards;
+}
+
+@keyframes placeholderFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.erase-button {
+  position: fixed;
+  right: 60px;
+  bottom: 40px;
+
+  width: 56px;
+  height: 56px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  z-index: 999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.erase-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.erase-button:hover {
+  transform: scale(1.05);
+}
+
+.erase-button:active {
+  transform: scale(0.96);
+}
